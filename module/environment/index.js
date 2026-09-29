@@ -1,23 +1,17 @@
 import { openEnvironmentApp } from "./environment-app.js";
 import { refreshEnvironmentUI, registerEnvironmentWidget } from "./environment-widget.js";
-import { syncSceneGravity, syncGravityEffect } from "./gravity-effect.js";
-import { registerRadiationEffect, syncRadiationEffect } from "./radiation-effect.js";
-export { environmentSnapshot } from "./environment-derived.js";
 
 /**
- * Окружение сцены.
+ * Окружение сцены — только показания.
  *
- * Погода — подпись, которую ГМ вписывает руками. Температура, радиация и
- * атмосфера — показания, которые он же отыгрывает. Автоматизирована только
- * **гравитация**: она пересчитывает вес снаряжения в листе и раздаёт помехи
- * тем броскам, где тяжесть мешает телу.
+ * Погода, температура, радиация, гравитация и атмосфера — подписи, которые ГМ
+ * вписывает руками и отыгрывает сам. На листы и броски они не влияют.
  */
 let registered = false;
 export function registerEnvironment() {
   if (registered) return;
   registered = true;
   registerEnvironmentWidget();
-  registerRadiationEffect();
   Hooks.on("getSceneControlButtons", controls => {
     const token = controls.tokens ?? controls.find?.(control => control.name === "tokens");
     if (!token || !game.user.isGM) return;
@@ -25,14 +19,5 @@ export function registerEnvironment() {
     token.tools ??= {};
     Array.isArray(token.tools) ? token.tools.push(tool) : token.tools.navisEnvironment ??= tool;
   });
-  Hooks.on("updateScene", scene => {
-    refreshEnvironmentUI();
-    syncSceneGravity(scene);
-  });
-  Hooks.on("canvasReady", () => syncSceneGravity());
-  Hooks.on("createToken", token => {
-    if (token.actor?.type !== "character") return;
-    syncGravityEffect(token.actor, token.parent);
-    syncRadiationEffect(token.actor);
-  });
+  Hooks.on("updateScene", () => refreshEnvironmentUI());
 }

@@ -1,10 +1,7 @@
-import { byName as RUSSIAN_SPECIALISATIONS } from "../src/compendium/impmal-core.items.specialisations.mjs";
-
 export function normaliseSkillSearch(value) {
   return String(value ?? "")
     .trim()
     .toLocaleLowerCase()
-    .replace(/ё/g, "е")
     .replace(/\s+/g, " ");
 }
 
@@ -39,14 +36,11 @@ export function matchesSkillSearch(query, labels = []) {
   const needle = normaliseSkillSearch(query);
   if (!needle) return true;
 
-  let haystack = normaliseSkillSearch(labels.join(" "));
-  for (const [english, data] of Object.entries(RUSSIAN_SPECIALISATIONS)) {
-    if (haystack.includes(normaliseSkillSearch(data.name))) haystack += ` ${normaliseSkillSearch(english)}`;
-  }
+  const haystack = normaliseSkillSearch(labels.join(" "));
   if (haystack.includes(needle)) return true;
 
   // Fuzzy matching is deliberately word-only: it corrects a typo such as
-  // "уклонене", but never makes a two-letter query match half the sheet.
+  // "reflxes", but never makes a two-letter query match half the sheet.
   if (needle.includes(" ") || !typoTolerance(needle)) return false;
   return haystack
     .split(/[^\p{L}\p{N}]+/u)

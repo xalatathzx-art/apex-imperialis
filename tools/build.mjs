@@ -19,10 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const PACKS = [
   { dir: "species", pack: "navis-species", primary: "items" },
-  { dir: "items", pack: "navis-items", primary: "items" },
-  { dir: "talents", pack: "navis-talents", primary: "items" },
-  { dir: "bestiary", pack: "navis-bestiary", primary: "actors" },
-  { dir: "rules", pack: "navis-rules", primary: "journal" }
+  { dir: "talents", pack: "navis-talents", primary: "items" }
 ];
 
 /** Every .json file under dir, except the folder manifest. */

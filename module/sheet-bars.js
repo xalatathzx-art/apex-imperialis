@@ -1,5 +1,5 @@
 import {
-  displaySpecialisationName, ownedSpecialisation, rollSpecialisation, specialisationCatalogue
+  ownedSpecialisation, rollSpecialisation, specialisationCatalogue
 } from "./skill-specialisations.js";
 import { matchesSkillSearch } from "./skill-search.js";
 import { usesNpcSheet } from "./refit.js";
@@ -140,7 +140,7 @@ async function specialisationPicker(element, actor) {
       const line = document.createElement("div");
       line.className = `row-content specialisation ${PICK_MARK}`;
       if (!owned && index === 0) line.classList.add("first");
-      line.innerHTML = `<a class="list-name">${displaySpecialisationName(name)}</a><div></div>`
+      line.innerHTML = `<a class="list-name">${name}</a><div></div>`
         + `<div class="small">0</div>`
         + `<div class="small"><a class="roll">${total}</a></div>`
         + `<div class="list-controls"></div>`;

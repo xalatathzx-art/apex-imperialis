@@ -1,1 +1,16 @@
-2026/09/21-23:18:23.086 4aa0 Delete type=3 #1
+2026/09/29-18:44:51.129 2f7c Recovering log #6
+2026/09/29-18:44:51.130 2f7c Level-0 table #8: started
+2026/09/29-18:44:51.133 2f7c Level-0 table #8: 4283 bytes OK
+2026/09/29-18:44:51.139 2f7c Delete type=0 #6
+2026/09/29-18:44:51.139 2f7c Delete type=3 #4
+2026/09/29-18:45:50.393 9d3c Level-0 table #11: started
+2026/09/29-18:45:50.393 9d3c Level-0 table #11: 0 bytes OK
+2026/09/29-18:45:50.394 9d3c Delete type=0 #9
+2026/09/29-18:45:50.401 9d3c Manual compaction at level-0 from '!folders!3JxhLA6h0JYJZyf9' @ 72057594037927935 : 1 .. '!items.effects!malExpTal0000095.mwjesV1bSdKFeXSo' @ 0 : 0; will stop at '!items.effects!malExpTal0000095.mwjesV1bSdKFeXSo' @ 251 : 1
+2026/09/29-18:45:50.402 9d3c Compacting 2@0 + 0@1 files
+2026/09/29-18:45:50.406 9d3c Generated table #12@0: 246 keys, 134610 bytes
+2026/09/29-18:45:50.406 9d3c Compacted 2@0 + 0@1 files => 134610 bytes
+2026/09/29-18:45:50.407 9d3c compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/09/29-18:45:50.408 9d3c Delete type=2 #5
+2026/09/29-18:45:50.408 9d3c Delete type=2 #8
+2026/09/29-18:45:50.409 9d3c Manual compaction at level-0 from '!items.effects!malExpTal0000095.mwjesV1bSdKFeXSo' @ 251 : 1 .. '!items.effects!malExpTal0000095.mwjesV1bSdKFeXSo' @ 0 : 0; will stop at (end)

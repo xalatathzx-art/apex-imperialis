@@ -1,1 +1,16 @@
-2026/09/21-23:18:22.853 5ad0 Delete type=3 #1
+2026/09/29-18:44:51.106 7d7c Recovering log #6
+2026/09/29-18:44:51.106 7d7c Level-0 table #8: started
+2026/09/29-18:44:51.111 7d7c Level-0 table #8: 14031 bytes OK
+2026/09/29-18:44:51.122 7d7c Delete type=0 #6
+2026/09/29-18:44:51.123 7d7c Delete type=3 #4
+2026/09/29-18:45:50.387 9d3c Level-0 table #11: started
+2026/09/29-18:45:50.387 9d3c Level-0 table #11: 0 bytes OK
+2026/09/29-18:45:50.389 9d3c Delete type=0 #9
+2026/09/29-18:45:50.394 9d3c Manual compaction at level-0 from '!folders!navisSpFolder001' @ 72057594037927935 : 1 .. '!items.effects!navisSpc00000010.navisSpFx0000010' @ 0 : 0; will stop at '!items.effects!navisSpc00000010.navisSpFx0000010' @ 98 : 1
+2026/09/29-18:45:50.394 9d3c Compacting 2@0 + 0@1 files
+2026/09/29-18:45:50.399 9d3c Generated table #12@0: 83 keys, 47405 bytes
+2026/09/29-18:45:50.399 9d3c Compacted 2@0 + 0@1 files => 47405 bytes
+2026/09/29-18:45:50.400 9d3c compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/09/29-18:45:50.400 9d3c Delete type=2 #5
+2026/09/29-18:45:50.401 9d3c Delete type=2 #8
+2026/09/29-18:45:50.409 9d3c Manual compaction at level-0 from '!items.effects!navisSpc00000010.navisSpFx0000010' @ 98 : 1 .. '!items.effects!navisSpc00000010.navisSpFx0000010' @ 0 : 0; will stop at (end)

@@ -14,32 +14,10 @@
  * продвижения), бросаем по нему, иначе продвижения потерялись бы.
  */
 
-import { byName as RUSSIAN_SPECIALISATIONS } from "../src/compendium/impmal-core.items.specialisations.mjs";
-
 const MODULE_ID = "apex-imperialis";
-
-const SPECIALISATION_ALIASES = new Map();
-for (const [english, data] of Object.entries(RUSSIAN_SPECIALISATIONS)) {
-  SPECIALISATION_ALIASES.set(normaliseName(english), english);
-  SPECIALISATION_ALIASES.set(normaliseName(data.name), english);
-}
 
 export function normaliseName(name) {
   return String(name ?? "").trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-/** A client-language-independent identity for a core specialisation label. */
-export function canonicalSpecialisationName(name) {
-  const normalised = normaliseName(name);
-  return SPECIALISATION_ALIASES.get(normalised) ?? normalised;
-}
-
-/** Show core specialisations in the current client's language without mutating data. */
-export function displaySpecialisationName(name, language = globalThis.game?.i18n?.lang) {
-  const canonical = canonicalSpecialisationName(name);
-  return language?.startsWith("ru")
-    ? RUSSIAN_SPECIALISATIONS[canonical]?.name ?? name
-    : canonical;
 }
 
 /**
@@ -59,7 +37,7 @@ export function groupBySkill(items = []) {
   const seen = new Set();
   for (const item of items) {
     if (!isBaseSpecialisation(item) || item.system?.restricted) continue;
-    const signature = `${item.system.skill}|${canonicalSpecialisationName(item.name)}`;
+    const signature = `${item.system.skill}|${normaliseName(item.name)}`;
     if (seen.has(signature)) continue;
     seen.add(signature);
     (groups[item.system.skill] ??= []).push(item.name);
@@ -73,7 +51,7 @@ export function ownedSpecialisation(actor, skill, name) {
   return [...(actor?.items ?? [])].find(item =>
     item.type === "specialisation"
     && item.system?.skill === skill
-    && canonicalSpecialisationName(item.name) === canonicalSpecialisationName(name));
+    && normaliseName(item.name) === normaliseName(name));
 }
 
 /** The effective specialisation total, falling back to the parent skill. */

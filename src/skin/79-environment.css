@@ -63,19 +63,9 @@ body.apex-skin #navis-environment-widget b.void { color: #b477ff; }
 /* Плавающие панели: заголовок — ручка перетаскивания, тело сворачивается. */
 
 /* Что погода делает с бросками: автоматическое и то, что применяет ведущий. */
-body.apex-skin .navis-env-auto { margin-top: 8px; padding: 7px 9px; background: #00000030; border-top: 1px solid var(--navis-line); }
-body.apex-skin .navis-env-auto h4 { margin: 0 0 5px; color: #b98a34; font: 600 10px var(--navis-font-stencil); letter-spacing: .08em; text-transform: uppercase; }
-body.apex-skin .navis-env-auto ul { margin: 0; padding: 0; list-style: none; }
-body.apex-skin .navis-env-auto li { position: relative; margin: 3px 0; padding-left: 14px; color: #a89c88; font-size: 11px; line-height: 1.35; }
-body.apex-skin .navis-env-auto li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 5px; height: 5px; rotate: 45deg; background: #c47131; }
-body.apex-skin .navis-env-auto li.advantage::before { background: #8fe0b0; }
-body.apex-skin .navis-env-auto .weight { margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid #ffffff0d; color: #d5ad56; font-size: 11px; }
-body.apex-skin .navis-env-auto li.manual { color: #8d8272; }
-body.apex-skin .navis-env-auto li.manual::before { background: none; border: 1px solid #6d5528; }
 
 /* Подпись под заголовком правой колонки: показатели — ручные. */
 body.apex-skin .navis-env-hint { margin: 0 0 8px; color: #82786a; font-size: 10px; line-height: 1.35; }
-body.apex-skin .navis-env-auto .idle { margin: 0; color: #82786a; font-size: 11px; }
 body.apex-skin .navis-env-note { grid-template-columns: 1fr !important; }
 body.apex-skin .navis-env-note textarea { width: 100%; min-height: 54px; resize: vertical; }
 /* Колонки выравниваются по верху, а не растягиваются друг под друга. */

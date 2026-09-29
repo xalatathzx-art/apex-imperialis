@@ -17,8 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MALEXP = "D:/Foundry/DoomCrusade/Data/modules/impmal-malexp";
 
 const PAIRS = [
-  { source: "malexp_talents", built: "navis-talents" },
-  { source: "malexp_bestiary", built: "navis-bestiary" }
+  { source: "malexp_talents", built: "navis-talents" }
 ];
 
 // Fields we change on purpose, and which therefore must not count as drift.

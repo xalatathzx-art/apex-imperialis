@@ -1,10 +1,10 @@
 # Apex Imperialis
 
 A global content module for **Imperium Maledictum**: playable species, expanded
-talents, a xenos and heretic bestiary, the mechanics behind them, and a skin for
-the whole interface.
+talents, and a skin for the whole interface. The interface is English; Russian
+lives in a separate module.
 
-Its talents and bestiary are re-catalogued and repaired against the system's
+Its talents are re-catalogued and repaired against the system's
 own data. See [docs/CREDITS.md](docs/CREDITS.md).
 
 ## Installing
@@ -13,7 +13,7 @@ Requires Foundry v13 and the `impmal` system (3.1.0 or later). Artwork comes
 from `impmal-core`; without it every icon falls back to blank.
 
 **Disable `impmal-malexp` when you enable this.** The two ship the same talents
-and NPCs under different ids, so running both means each of them appears twice.
+under different ids, so running both means each of them appears twice.
 The module says so on load if it finds malexp active.
 
 **One shelf in the sidebar.** Paste [docs/organise-compendiums.js](docs/organise-compendiums.js)
@@ -28,11 +28,8 @@ modules and keep updating.
 | --- | --- |
 | Species | 10 species and 10 subspecies, with the 46 traits and 5 items they grant |
 | Talents | 221 talents across six colour-coded branches |
-| Bestiary | 115 NPCs, filed by grand faction |
 
-The module also registers, on `init`: the Species and Subspecies item types, the Nurglite Powers
-discipline, the Master and Overseer NPC roles, 40 weapon and armour traits, and
-six of those traits as scripted effects.
+The module also registers, on `init`, the Species and Subspecies item types.
 
 ## Species
 
@@ -102,40 +99,7 @@ are close to permanent: a characteristic advance is +1 on a rising XP ladder, so
 buying back an Ogryn's −15 Intelligence costs more XP than the whole of
 character creation awards. Space Marine is the deliberate exception at +65.
 
-## Russian
-
-The module carries a full Russian translation of the interface — all 883 strings
-impmal and warhammer-lib define, plus its own. Foundry merges translations in the
-order core → system → modules → world, so the file overrides the system without a
-single change to it: pick Русский in Foundry's language setting and the sheets,
-dialogs and chat cards come up translated.
-
-It is matched against the Russian edition of the core rulebook rather than
-translated from the English keys, because the table reads that book. The
-terminology, and the three places where a literal translation would be wrong,
-are in [docs/rules/ru-glossary.md](docs/rules/ru-glossary.md) — the sharpest is
-that English *Challenging* (+0) is «Средняя», not «Сложная», which is *Hard*
-(−20).
-
-`lang/ru.json` is generated: edit `src/lang/ru.mjs`, then run
-`node tools/build-lang.mjs`. The build refuses to write a file that translates a
-key impmal does not define, so a key the system renames fails loudly instead of
-silently reverting to English, and it reports what is still untranslated.
-
-**If another Russian translation is installed** — `ru-ru` and the like — it very
-likely wins, because Foundry merges module translations in module order and that
-order is decided by the install. Its vocabulary is not this one's: it reads the
-difficulty ladder as cognates, which swaps Challenging (+0) and Hard (−20)
-against the printed book, and renames Wounds, Presence, Fellowship and Rapport.
-So the module re-applies its own strings afterwards, and the setting **«Терминология
-по книге»** turns that off for anyone who prefers the other words.
-
-Two pieces of Foundry's order make that fiddly, and `module/terminology.js`
-documents both: `init` fires *before* translations load, so the merge waits for
-`i18nInit`; and impmal bakes its own config — characteristics, skills,
-difficulties — during `i18nInit` from a classic script, which always runs before
-a module's, so the config is snapshotted at `init` while it still holds keys and
-rebuilt after the merge.
+## The character generator
 
 **The character generator** is impmal's own wizard and is still an
 ApplicationV1, which is why it arrives unpainted: every rule in this skin, and
@@ -146,20 +110,9 @@ character has become down the right — and `refitChargen` marks which stages ar
 done and which are still waiting on an earlier one, which impmal signals only by
 refusing the click.
 
-Four of its strings could not be reached by a translation file at all. Two are
-passed to `localize` as literal English sentences with no key behind them, and
-are translated by defining the sentence itself as the key. The other two —
-"Allocate N Advances to the following Skills" and "Choose Equipment" — are
-written into the templates as plain text and never localized, so `refitChargenStage`
-replaces them in the DOM, reading the count back out of the sentence.
-
 Its @UUID chips needed repainting too: Foundry draws them on a light grey for
 parchment, and the wizard is full of them — every piece of starting gear a
 faction lists is one.
-
-This covers the interface only. Compendium documents — the names and text of
-items, NPCs and journals, and this module's own species — are documents rather
-than strings, and translating those needs Babele.
 
 ## The skin
 
@@ -249,7 +202,6 @@ node tools/verify.mjs          # packs/ vs upstream malexp, document by document
 node tools/check-content.mjs   # traits registered, artwork present, enums valid
 node tools/extract.mjs         # re-import from upstream; OVERWRITES src/packs/
 node tools/build-skin.mjs      # src/skin/ -> styles/apex-skin.css
-node tools/build-lang.mjs      # src/lang/ru.mjs -> lang/ru.json, with coverage
 node tools/make-species.mjs    # regenerate src/packs/species/ from the conversion table
 node tools/check-species.mjs   # every species reference resolves, every key is impmal's
 ```
@@ -265,7 +217,6 @@ everything; nothing has to be moved by hand.
 
 ```
 module/          runtime code loaded by Foundry
-  config/        system config this module extends
   skin.js        the skin setting and the render hooks
   refit.js       DOM passes for roll cards and NPC sheets
   refit-character.js  DOM passes for the player character sheet

@@ -3,17 +3,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 /*
- * Regression guard for the bug that put "Surgeon window does not open" in
- * front of a live world: `templates/apps/surgeon.hbs` was a PART template
- * with two root elements (`<header>` and `<div>`), and ApplicationV2 refuses
- * to render a PART whose template does not produce exactly one root element.
+ * Regression guard for a bug that once kept a window from opening in a live
+ * world: a PART template with two root elements (`<header>` and `<div>`), and
+ * ApplicationV2 refuses to render a PART whose template does not produce
+ * exactly one root element.
  * `node tools/build.mjs`'s Handlebars precompile does not catch this — it
  * only checks the template compiles, not what it renders — so the failure
  * only ever surfaces live, inside `app.render()`.
  *
  * What this guard covers: every template below is a real PART template
- * declared by an ApplicationV2 sheet/app in this module (surgeon-app.js,
- * implants/sheet.js). For each, it asserts the file's first non-whitespace,
+ * declared by an ApplicationV2 sheet/app in this module. For each, it asserts the file's first non-whitespace,
  * non-comment character opens exactly one HTML tag at the very start of the
  * file, and that this tag's matching closing tag is the last non-whitespace
  * content in the file — i.e. one root element wraps everything.
@@ -30,10 +29,7 @@ import fs from "node:fs";
  */
 
 const PART_TEMPLATES = [
-  "../templates/apps/surgeon.hbs",       // SurgeonWindow PARTS.body
-  "../templates/item/implant.hbs",       // ImplantSheet PARTS.implant
-  "../templates/item/implant-mechanics.hbs", // ImplantSheet PARTS.mechanics
-  "../templates/apps/environment.hbs"    // EnvironmentApp PARTS.form (known-good precedent)
+  "../templates/apps/environment.hbs"    // EnvironmentApp PARTS.form
 ];
 
 function stripHandlebarsComments(source) {

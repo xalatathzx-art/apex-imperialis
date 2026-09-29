@@ -18,7 +18,7 @@ import { MELEE_TYPES, RANGED_TYPES, MELEE_SPECS, RANGED_SPECS } from "./lib/repa
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = "D:/Foundry/DoomCrusade/Data";
 const SYSTEM = path.join(DATA, "systems/impmal/impmal.js");
-const PACKS = ["species", "talents", "bestiary"];
+const PACKS = ["species", "talents"];
 
 function sourceFiles(dir) {
   const found = [];

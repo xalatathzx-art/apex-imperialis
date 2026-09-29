@@ -31,8 +31,7 @@ const SOURCE_MODULE = "impmal-malexp";
 const SOURCE_VERSION = "v1.4.0";
 
 const PACKS = [
-  { source: "malexp_talents", target: "talents", taxonomy: "talents" },
-  { source: "malexp_bestiary", target: "bestiary", taxonomy: "bestiary" }
+  { source: "malexp_talents", target: "talents", taxonomy: "talents" }
 ];
 
 const log = new RepairLog();

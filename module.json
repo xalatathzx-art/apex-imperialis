@@ -1,7 +1,7 @@
 {
   "id": "apex-imperialis",
   "title": "Apex Imperialis",
-  "description": "<p>A global content module for <strong>Imperium Maledictum</strong>: playable species, expanded talents, a xenos and heretic bestiary, the mechanics that drive them, and a skin for the whole interface.</p><hr /><p>The Species compendium adds a real Species item type: drop a race onto a character and it applies the whole package — characteristics, skills, traits, size and gear — with a Subspecies slot beside it. The roster is the DoomBC line converted to impmal's own scale.</p><p>Talents and the bestiary are re-catalogued into a colour-coded folder taxonomy and repaired against the impmal system enums and the official impmal-core compendium. See <code>docs/migration-report.md</code> for every change made to the source data.</p><p>The skin repaints sheets, chat, every window, the sidebar and the hotbar in plate, brass and rust. Players can switch it off in their own settings.</p><p>Credits for Imperium Maledictum go to Moxy.</p>",
+  "description": "<p>A global content module for <strong>Imperium Maledictum</strong>: playable species, expanded talents, and a skin for the whole interface.</p><hr /><p>The Species compendium adds a real Species item type: drop a race onto a character and it applies the whole package — characteristics, skills, traits, size and gear — with a Subspecies slot beside it. The roster is the DoomBC line converted to impmal's own scale.</p><p>Talents are re-catalogued into a colour-coded folder taxonomy and repaired against the impmal system enums and the official impmal-core compendium. See <code>docs/migration-report.md</code> for every change made to the source data.</p><p>The skin repaints sheets, chat, every window, the sidebar and the hotbar in plate, brass and rust. Players can switch it off in their own settings.</p><p>Credits for Imperium Maledictum go to Moxy.</p>",
   "version": "0.3.0",
   "compatibility": {
     "minimum": "13",
@@ -21,243 +21,28 @@
   ],
   "esmodules": [
     "module/apex-imperialis.js",
-    "official/impmal-core.js",
-    "official/inquisition-initialization.js",
-    "official/familiar-model.js",
-    "official/familiar-sheet.js",
-    "official/inquisitor-sheet.js",
-    "official/requisition-initialization.js",
-    "official/voll-initialization.js",
-    "module/uuid-aliases.js",
-    "module/pack-aliases.js",
-    "module/uuid-migration.js"
+    "module/pack-aliases.js"
   ],
   "styles": [
-    "styles/apex-skin.css",
-    "styles/implants.css"
+    "styles/apex-skin.css"
   ],
   "languages": [
     {
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
-    },
-    {
-      "lang": "ru",
-      "name": "Русский",
-      "path": "lang/ru.json",
-      "system": "impmal"
     }
   ],
   "documentTypes": {
     "Item": {
       "species": {},
-      "subspecies": {},
-      "implant": {}
+      "subspecies": {}
     }
   },
   "packs": [
     {
-      "name": "navis-core-actors",
-      "label": "Core — Персонажи",
-      "path": "packs/navis-core-actors",
-      "type": "Actor",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-core-items",
-      "label": "Core — Предметы",
-      "path": "packs/navis-core-items",
-      "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-core-journals",
-      "label": "Core — Журналы",
-      "path": "packs/navis-core-journals",
-      "type": "JournalEntry",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-core-tables",
-      "label": "Core — Таблицы",
-      "path": "packs/navis-core-tables",
-      "type": "RollTable",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-core-scenes",
-      "label": "Core — Сцены",
-      "path": "packs/navis-core-scenes",
-      "type": "Scene",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-inquisition-actors",
-      "label": "Инквизиция — Персонажи",
-      "path": "packs/navis-inquisition-actors",
-      "type": "Actor",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-inquisition-items",
-      "label": "Инквизиция — Предметы",
-      "path": "packs/navis-inquisition-items",
-      "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-inquisition-journals",
-      "label": "Инквизиция — Журналы",
-      "path": "packs/navis-inquisition-journals",
-      "type": "JournalEntry",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-inquisition-tables",
-      "label": "Инквизиция — Таблицы",
-      "path": "packs/navis-inquisition-tables",
-      "type": "RollTable",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-requisition-actors",
-      "label": "Реквизиция — Персонажи",
-      "path": "packs/navis-requisition-actors",
-      "type": "Actor",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-requisition-items",
-      "label": "Реквизиция — Предметы",
-      "path": "packs/navis-requisition-items",
-      "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-requisition-journals",
-      "label": "Реквизиция — Журналы",
-      "path": "packs/navis-requisition-journals",
-      "type": "JournalEntry",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-requisition-tables",
-      "label": "Реквизиция — Таблицы",
-      "path": "packs/navis-requisition-tables",
-      "type": "RollTable",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-voll-actors",
-      "label": "Voll — Персонажи",
-      "path": "packs/navis-voll-actors",
-      "type": "Actor",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-voll-items",
-      "label": "Voll — Предметы",
-      "path": "packs/navis-voll-items",
-      "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-voll-journals",
-      "label": "Voll — Журналы",
-      "path": "packs/navis-voll-journals",
-      "type": "JournalEntry",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-voll-tables",
-      "label": "Voll — Таблицы",
-      "path": "packs/navis-voll-tables",
-      "type": "RollTable",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-voll-scenes",
-      "label": "Voll — Сцены",
-      "path": "packs/navis-voll-scenes",
-      "type": "Scene",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
       "name": "navis-species",
-      "label": "Виды",
+      "label": "Species",
       "path": "packs/navis-species",
       "type": "Item",
       "system": "impmal",
@@ -267,43 +52,10 @@
       }
     },
     {
-      "name": "navis-items",
-      "label": "Предметы",
-      "path": "packs/navis-items",
-      "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
       "name": "navis-talents",
-      "label": "Таланты",
+      "label": "Talents",
       "path": "packs/navis-talents",
       "type": "Item",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-bestiary",
-      "label": "Бестиарий",
-      "path": "packs/navis-bestiary",
-      "type": "Actor",
-      "system": "impmal",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "navis-rules",
-      "label": "Правила",
-      "path": "packs/navis-rules",
-      "type": "JournalEntry",
       "system": "impmal",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -313,61 +65,12 @@
   ],
   "packFolders": [
     {
-      "name": "Core Rulebook",
-      "sorting": "m",
-      "color": "#8b6a1f",
-      "packs": [
-        "navis-core-actors",
-        "navis-core-items",
-        "navis-core-journals",
-        "navis-core-scenes",
-        "navis-core-tables"
-      ]
-    },
-    {
-      "name": "Inquisition Guide",
-      "sorting": "m",
-      "color": "#9b4a2f",
-      "packs": [
-        "navis-inquisition-actors",
-        "navis-inquisition-items",
-        "navis-inquisition-journals",
-        "navis-inquisition-tables"
-      ]
-    },
-    {
-      "name": "Requisition",
-      "sorting": "m",
-      "color": "#4f7d68",
-      "packs": [
-        "navis-requisition-actors",
-        "navis-requisition-items",
-        "navis-requisition-journals",
-        "navis-requisition-tables"
-      ]
-    },
-    {
-      "name": "Voll",
-      "sorting": "m",
-      "color": "#526b8c",
-      "packs": [
-        "navis-voll-actors",
-        "navis-voll-items",
-        "navis-voll-journals",
-        "navis-voll-scenes",
-        "navis-voll-tables"
-      ]
-    },
-    {
       "name": "Apex Imperialis",
       "sorting": "m",
       "color": "#b07a28",
       "packs": [
         "navis-species",
-        "navis-items",
-        "navis-talents",
-        "navis-bestiary",
-        "navis-rules"
+        "navis-talents"
       ]
     }
   ],
@@ -387,11 +90,6 @@
         "id": "impmal-core",
         "type": "module",
         "reason": "Every item in this module uses artwork shipped with impmal-core, and the Pariah subspecies grants the system's own Blank talent from its compendium. Without it, entries fall back to blank icons and the Pariah loses its mechanics."
-      },
-      {
-        "id": "babele",
-        "type": "module",
-        "reason": "Carries the Russian names and rules text for the compendium documents themselves, which a language file cannot reach. Without it the interface is still Russian and the compendiums stay English."
       }
     ]
   },

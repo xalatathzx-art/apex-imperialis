@@ -194,8 +194,6 @@ const output = [
   "",
   layer("79-environment.css"),
   "",
-  layer("80-biomonitor.css"),
-  "",
   layer("82-vehicle.css"),
   ""
 ].join("\n");
