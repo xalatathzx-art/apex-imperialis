@@ -2,15 +2,15 @@
   "id": "apex-imperialis",
   "title": "Apex Imperialis",
   "description": "<p>A global content module for <strong>Imperium Maledictum</strong>: playable species, expanded talents, and a skin for the whole interface.</p><hr /><p>The Species compendium adds a real Species item type: drop a race onto a character and it applies the whole package — characteristics, skills, traits, size and gear — with a Subspecies slot beside it. The roster is the DoomBC line converted to impmal's own scale.</p><p>Talents are re-catalogued into a colour-coded folder taxonomy and repaired against the impmal system enums and the official impmal-core compendium. See <code>docs/migration-report.md</code> for every change made to the source data.</p><p>The skin repaints sheets, chat, every window, the sidebar and the hotbar in plate, brass and rust. Players can switch it off in their own settings.</p><p>Credits for Imperium Maledictum go to Moxy.</p>",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
   },
   "authors": [
     {
-      "name": "Apex Imperialis",
-      "flags": {}
+      "name": "Xalatathzx",
+      "url": "https://github.com/xalatathzx-art/apex-imperialis"
     },
     {
       "name": "Moxy",
@@ -19,6 +19,12 @@
       }
     }
   ],
+  "url": "https://github.com/xalatathzx-art/apex-imperialis",
+  "manifest": "https://github.com/xalatathzx-art/apex-imperialis/releases/latest/download/module.json",
+  "download": "https://github.com/xalatathzx-art/apex-imperialis/releases/download/v0.4.0/module.zip",
+  "bugs": "https://github.com/xalatathzx-art/apex-imperialis/issues",
+  "readme": "https://github.com/xalatathzx-art/apex-imperialis/blob/main/README.md",
+  "changelog": "https://github.com/xalatathzx-art/apex-imperialis/releases",
   "esmodules": [
     "module/apex-imperialis.js",
     "module/pack-aliases.js"
@@ -89,11 +95,8 @@
       {
         "id": "impmal-core",
         "type": "module",
-        "reason": "Every item in this module uses artwork shipped with impmal-core, and the Pariah subspecies grants the system's own Blank talent from its compendium. Without it, entries fall back to blank icons and the Pariah loses its mechanics."
+        "reason": "The Pariah subspecies grants the system's own Blank talent from the impmal-core compendium. Without it, the Pariah loses its mechanics."
       }
     ]
-  },
-  "url": "https://github.com/xalatathzx-art/apex-imperialis",
-  "manifest": "https://github.com/xalatathzx-art/apex-imperialis/releases/latest/download/module.json",
-  "download": "https://github.com/xalatathzx-art/apex-imperialis/releases/download/v0.3.0/module.zip"
+  }
 }
